@@ -24,6 +24,16 @@ updates:
       semver-major-days: 30
       semver-minor-days: 7
       semver-patch-days: 3
+    ignore:
+      # ESLint plugins in this project do not all support ESLint 10 yet.
+      # Keep v9 maintained automatically, then remove these ignores when
+      # eslint-plugin-jsx-a11y and eslint-plugin-react declare ESLint 10 peers.
+      - dependency-name: "eslint"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "@eslint/js"
+        update-types:
+          - "version-update:semver-major"
     groups:
       astro:
         patterns:
@@ -47,6 +57,9 @@ updates:
           - "eslint-*"
           - "@eslint/*"
           - "typescript-eslint"
+        update-types:
+          - "minor"
+          - "patch"
       supabase:
         patterns:
           - "@supabase/*"
